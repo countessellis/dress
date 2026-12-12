@@ -1,6 +1,6 @@
-use crate::config;
+use ellis_std::collections::Config;
 
-use crate::collections::Config;
+use crate::config;
 
 use crate::cli::*;
 use crate::help::*;

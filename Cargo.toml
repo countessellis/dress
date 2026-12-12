@@ -31,6 +31,7 @@ serde_json = "1.0"
 tiny_http = "0.12"
 ureq = { version = "3.0", default-features = false, features = ["native-tls","vendored","gzip","json"] }
 url = "2.5"
+ellis-std = { git = "https://github.com/countessellis/ellis-std", branch = "prime" }
 
 [build-dependencies]
 chrono = "0.4"

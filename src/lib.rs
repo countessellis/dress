@@ -1,8 +1,6 @@
 pub mod init;
 pub mod logger;
 
-pub mod collections;
-
 pub(crate) mod cli;
 pub(crate) mod config;
 pub(crate) mod defaults;

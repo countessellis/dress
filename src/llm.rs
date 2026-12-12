@@ -1,13 +1,12 @@
 use serde::{Deserialize,Serialize};
 use std::{
-  collections::HashMap,
   io::{BufRead,BufReader,Read},
   time::Duration,
 };
 
-use crate::util;
+use ellis_std::collections::{Config,Fields,HashMap};
 
-use crate::collections::{Config,Fields};
+use crate::util;
 
 use crate::defaults::*;
 

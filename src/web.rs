@@ -1,7 +1,6 @@
 use crossbeam_channel::{unbounded,Receiver};
 use multipart_ng::server::Multipart;
 use std::{
-  collections::HashMap,
   io::Read,
   str::FromStr,
   thread,
@@ -10,8 +9,9 @@ use std::{
 use tiny_http::{Header,Request,Response};
 use url::{Url,form_urlencoded};
 
+use ellis_std::collections::{Config,Fields,HashMap};
+
 use crate::util;
-use crate::collections::{Config,Fields};
 
 use crate::defaults::*;
 use crate::llm::*;
@@ -122,7 +122,7 @@ Copyright &copy; {} {}
                       log::error!("Failed to decode response, too large, expected less than 65536, received {}.",length);
                       Response::from_string("Payload Too Large").with_status_code(413)
                     } else {
-                      let mut form = std::collections::HashMap::<String, String>::new();
+                      let mut form = HashMap::<String,String>::new();
                       let mut file = Vec::<u8>::new();
                       let content_type: Option<String> = request.headers().iter().find(|h| h.field.equiv("Content-Type")).map(|h| h.value.to_string());
                       if let Some(content_type) = content_type && content_type.starts_with("multipart/form-data") && let Some(boundary) = content_type.split(';').map(|s| s.trim()).find(|s| s.starts_with("boundary=")).map(|s| s["boundary=".len()..].to_string()) {
